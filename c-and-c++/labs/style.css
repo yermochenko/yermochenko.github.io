@@ -10,6 +10,11 @@ pre, table.bordered {
 	margin-bottom: 32px;
 }
 
+table.centered td {
+	text-align: center;
+	vertical-align: middle;
+}
+
 .example {
 	font-weight: bold;
 	font-style: italic;

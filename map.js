@@ -34,6 +34,10 @@ export default {
 			title: 'Упражнение №2. Разветвляющиеся алгоритмы',
 			abbr: 'Упражнение №2',
 			url: '/c-and-c++/labs/lab-2-branching-algorithms/index.html'
+		}, {
+			title: 'Упражнение №3. Циклические алгоритмы',
+			abbr: 'Упражнение №3',
+			url: '/c-and-c++/labs/lab-3-cyclic-algorithms/index.html'
 		}]
 	}]
 };

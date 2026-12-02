@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<title>C/C++[B]: Упражнение №2</title>
+		<script async src="/script/generator.js" type="module"></script>
+		<link rel="stylesheet" href="../style.css">
+		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.css">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+		<script src="/script/folding.js"></script>
+	</head>
+	<body>
+		<h2>Упражнение №3. Циклические алгоритмы</h2>
+		<h3>Задание 1</h3>
+		<p>Написать программу, решающую задачу в соответствии с заданием 3 <a href="/algorithmization-and-programming/labs/lab-3-emulator/index.html" target="_blank" rel="noopener">упражнения по работе с эмулятором процессора</a> с помощью цикла <code class="code keyword">while</code>.</p>
+		<h3>Задание 2</h3>
+		<p>Написать программу с использованием цикла <code class="code keyword">while</code>, вычисляющую сумму ряда (см. вариант, правую часть выражения) с требуемой точностью. Пользователь должен ввести значение аргумента \(x\) и требуемую точность \(\varepsilon\)&nbsp;&mdash; некоторое положительное вещественное малое число, например, \(0{,}0001\). Программа должна вычислять сумму ряда, прибавляя к ней очередной член ряда \(a_n\) до тех пор, пока модуль члена ряда будет больше введённой точности. Другими словами остановить процесс вычисления суммы нужно тогда, когда начнёт выполняться условие \(|a_n|&lt;\varepsilon\). После вычисления суммы ряда для визуального сравнения результата необходимо вычислить и вывести значение соответствующей математической функции (см. вариант, левую часть выражения).</p>
+		<p><strong>Варианты</strong>:</p>
+		<ol class="narrow">
+			<li>\[\sin x=\sum\limits_{n=0}^\infty\left(-1\right)^n\cfrac{x^{2\cdot n+1}}{\left(2\cdot n+1\right)!},\quad x\in\mathbb{R}\]</li>
+			<li>\[\cos x=\sum\limits_{n=0}^\infty\left(-1\right)^n\cfrac{x^{2\cdot n}}{\left(2\cdot n\right)!},\quad x\in\mathbb{R}\]</li>
+			<li>\[\arcsin x=\sum\limits_{n=0}^\infty\cfrac{\left(2\cdot n\right)!\cdot x^{2\cdot n+1}}{\left(1+2\cdot n\right)\cdot\left(n!\right)^2\cdot 4^n},\quad x\in\left(-1;1\right)\]</li>
+			<li>\[\mathop{\rm arctg}\nolimits{x}=\sum\limits_{n=0}^\infty\left(-1\right)^n\cfrac{x^{2\cdot n+1}}{2\cdot n+1},\quad x\in\left[-1;1\right]\]</li>
+			<li>\[\mathop{\rm sh}\nolimits{x}=\sum\limits_{n=0}^\infty\cfrac{x^{2\cdot n+1}}{\left(2\cdot n+1\right)!},\quad x\in\mathbb{R}\]</li>
+			<li>\[\mathop{\rm ch}\nolimits{x}=\sum\limits_{n=0}^\infty\cfrac{x^{2\cdot n}}{\left(2\cdot n\right)!},\quad x\in\mathbb{R}\]</li>
+			<li>\[\ln\left(x+1\right)=\sum\limits_{n=1}^\infty\left(-1\right)^{n+1}\cfrac{x^n}{n},\quad x\in\left(-1;1\right]\]</li>
+			<li>\[\ln\left(1-x\right)=-\sum\limits_{n=1}^\infty\cfrac{x^n}{n},\quad x\in\left[-1;1\right)\]</li>
+			<li>\[\ln\cfrac{1+x}{1-x}=2\sum\limits_{n=0}^\infty\cfrac{x^{2\cdot n+1}}{2\cdot n+1},\quad x\in\left(-1;1\right)\]</li>
+			<li>\[\cfrac{1}{1+x}=\sum\limits_{n=0}^\infty\left(-x\right)^n,\quad x\in\left(-1;1\right)\]</li>
+			<li>\[\cfrac{1}{1-x}=\sum\limits_{n=0}^\infty x^n,\quad x\in\left(-1;1\right)\]</li>
+			<li>\[\sqrt{1+x}=\sum\limits_{n=0}^\infty\left(-1\right)^n\cfrac{\left(2\cdot n\right)!\cdot x^n}{\left(1-2\cdot n\right)\cdot\left(n!\right)^2\cdot 4^n},\quad x\in\left(-1;1\right)\]</li>
+		</ol>
+		<p>Для вычисления очередного члена ряда необходимо выразить \(a_{n+1}\) через \(a_n\) (либо некоторый множитель в \(a_n\), который может быть выражен через предыдущее значение), чтобы в цикле не было необходимости вычислять степенную функцию или факториал.</p>
+		<p>Значение суммы ряда будет корректным приближением заданной функции при указанном множестве допустимых значений аргумента \(x\) (см. вариант), поэтому программа должна проверить введённое пользователем значение аргумента \(x\) и вывести сообщение об ошибке, если аргумент не входит в множество допустимых значений.</p>
+		<p>Также программа должна проверить, чтобы пользователь ввел значение требуемой точности в диапазоне \(0&lt;\varepsilon&lt;0{,}5\).</p>
+		<p>Для вычисления некоторых математических функций можно воспользоваться функциями библиотеки <code class="code string">&lt;cmath&gt;</code>:</p>
+		<table class="bordered centered">
+			<tr>
+				<th>Математическая функция</th>
+				<th>Функция библиотеки <code class="code string">&lt;cmath&gt;</code></th>
+			</tr>
+			<tr>
+				<td>\(\mathop{\rm sh}\nolimits{x}=\cfrac{e^x-e^{-x}}{2}\)</td>
+				<td><code class="code identifier">sinh</code></td>
+			</tr>
+			<tr>
+				<td>\(\mathop{\rm ch}\nolimits{x}=\cfrac{e^x+e^{-x}}{2}\)</td>
+				<td><code class="code identifier">cosh</code></td>
+			</tr>
+		</table>
+		<h3>Задание 3</h3>
+		<p>Написать программу с использованием циклов <code class="code keyword">for</code>, выводящую таблицу значений функции \(f\left(x,y,z\right)\), которая определяется выражением из задания 2 <a href="/c-and-c++/labs/lab-1-linear-algorithms/index.html">упражнения по линейным алгоритмам</a>. При этом пользователь должен ввести 9 значений:</p>
+		<ul>
+			<li>\(x_0\), \(x_1\), \(\Delta x\)</li>
+			<li>\(y_0\), \(y_1\), \(\Delta y\)</li>
+			<li>\(z_0\), \(z_1\), \(\Delta z\)</li>
+		</ul>
+		<p>Эти значения задают диапазон и шаг изменения каждого аргумента функции. При выводе таблицы значений функции необходимо вывести 3 столбца со значениями аргументов \(x\), \(y\) и \(z\), округлёнными до 2-х знаков после запятой, а также 4-ый столбец&nbsp;&mdash; значение функции, округлённое до 4-х знаков после запятой. Для формирования границ таблицы можно использовать либо симовлы &laquo;минус&raquo; (<code class="code">-</code>), &laquo;вертикальный слэш&raquo; (<code class="code">|</code>) и &laquo;плюс&raquo; (<code class="code">+</code>); либо специальные символы в кодировке CP866, приведённые в таблице ниже:</p>
+		<table class="bordered centered">
+			<tr>
+				<th rowspan="2">Символ</th>
+				<th colspan="2">Код символа в кодировке CP866</th>
+			</tr>
+			<tr>
+				<th>Dec</th>
+				<th>Hex</th>
+			</tr>
+			<tr>
+				<td><code class="code string">│</code></td>
+				<td>179</td>
+				<td>B3</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┤</code></td>
+				<td>180</td>
+				<td>B4</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┐</code></td>
+				<td>191</td>
+				<td>BF</td>
+			</tr>
+			<tr>
+				<td><code class="code string">└</code></td>
+				<td>192</td>
+				<td>C0</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┴</code></td>
+				<td>193</td>
+				<td>C1</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┬</code></td>
+				<td>194</td>
+				<td>C2</td>
+			</tr>
+			<tr>
+				<td><code class="code string">├</code></td>
+				<td>195</td>
+				<td>C3</td>
+			</tr>
+			<tr>
+				<td><code class="code string">─</code></td>
+				<td>196</td>
+				<td>C4</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┼</code></td>
+				<td>197</td>
+				<td>C5</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┘</code></td>
+				<td>217</td>
+				<td>D9</td>
+			</tr>
+			<tr>
+				<td><code class="code string">┌</code></td>
+				<td>218</td>
+				<td>DA</td>
+			</tr>
+		</table>
+		<p><em>Указания</em></p>
+		<p class="example">Пример #1</p>
+		<p>Пример использования структурного оператора цикла <code class="code keyword">while</code>:</p>
+		<pre class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+
+int main()
+{
+    const double EPSILON = 0.0001;
+    printf("Enter argument value: ");
+    double x;
+    scanf_s("%lf", &amp;x);
+    double a = 1;
+    int n = 0;
+    double sum = 0;
+    while (fabs(a) &gt;= EPSILON)
+    {
+        sum += a;
+        n++;
+        a *= x / n;
+    }
+    printf("Sum of series is:           %.4f\n", sum);
+    printf("Standard function value is: %.4f\n", exp(x));
+    return 0;
+}</code></pre>
+		<p class="example">Пример #2</p>
+		<p>Пример использования структурного оператора цикла <code class="code keyword">for</code>:</p>
+		<pre class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+
+int main()
+{
+    printf("Enter start argument x0: ");
+    double x0;
+    scanf_s("%lf", &amp;x0);
+    printf("Enter finish argument x1: ");
+    double x1;
+    scanf_s("%lf", &amp;x1);
+    printf("Enter step of argument delta x: ");
+    double deltaX;
+    scanf_s("%lf", &amp;deltaX);
+    printf("┌─────┬────────┐\n");
+    printf("│  x  │  f(x)  │\n");
+    printf("├─────┼────────┤\n");
+    for (double x = x0; x &lt;= x1; x += deltaX)
+    {
+        printf("│%5.2lf│%8.4lf│\n", x, exp(x));
+    }
+    printf("└─────┴────────┘\n");
+    return 0;
+}</code></pre>
+		<p>В данном примере строится таблица значений функции одного аргумента \(f(x)=e^x\). В задании 3 вывод программы должен по формату быть следующим:</p>
+		<pre class="narrow code">x0 = <span class="string">1</span>
+x1 = <span class="string">2</span>
+dx = <span class="string">0.5</span>
+y0 = <span class="string">3</span>
+y1 = <span class="string">3.5</span>
+dy = <span class="string">0.1</span>
+z0 = <span class="string">5</span>
+z1 = <span class="string">6</span>
+dz = <span class="string">0.2</span>
+┌─────┬─────┬─────┬────────┐
+│  x  │  y  │  z  │f(x,y,z)│
+├─────┼─────┼─────┼────────┤
+│ 1.00│ 3.00│ 5.00│ 18.7557│
+│ 1.00│ 3.00│ 5.20│ 14.3883│
+│ 1.00│ 3.00│ 5.40│ 28.0889│
+│ 1.00│ 3.00│ 5.60│ 23.3108│
+│ 1.00│ 3.00│ 5.80│ 47.2511│
+│ 1.00│ 3.00│ 6.00│ 20.7888│
+│ 1.00│ 3.10│ 5.00│ 36.6966│
+│ 1.00│ 3.10│ 5.20│ 29.3663│
+│ 1.00│ 3.10│ 5.40│ 35.6117│
+│ 1.00│ 3.10│ 5.60│  5.4421│
+│ 1.00│ 3.10│ 5.80│ 34.9026│
+│ 1.00│ 3.10│ 6.00│ 16.8409│
+│ 1.00│ 3.20│ 5.00│ 19.0338│
+│ 1.00│ 3.20│ 5.20│ 41.5015│
+│ 1.00│ 3.20│ 5.40│ 43.8292│
+│ 1.00│ 3.20│ 5.60│ 23.6090│
+│ 1.00│ 3.20│ 5.80│ 29.8106│
+│ 1.00│ 3.20│ 6.00│ 37.5838│
+│ 1.00│ 3.30│ 5.00│  8.9842│
+│ 1.00│ 3.30│ 5.20│ 21.6046│
+│ 1.00│ 3.30│ 5.40│ 43.1265│
+│ 1.00│ 3.30│ 5.60│ 45.5223│
+│ 1.00│ 3.30│ 5.80│  6.5144│
+│ 1.00│ 3.30│ 6.00│ 33.7861│
+│ 1.00│ 3.40│ 5.00│ 26.2520│
+│ 1.00│ 3.40│ 5.20│ 14.9912│
+│ 1.00│ 3.40│ 5.40│ 11.8951│
+│ 1.00│ 3.40│ 5.60│ 28.8183│
+│ 1.00│ 3.40│ 5.80│ 38.8806│
+│ 1.00│ 3.40│ 6.00│ 32.8975│
+│ 1.50│ 3.00│ 5.00│ 31.1226│
+│ 1.50│ 3.00│ 5.20│ 38.9763│
+│ 1.50│ 3.00│ 5.40│ 36.1219│
+│ 1.50│ 3.00│ 5.60│ 36.5617│
+│ 1.50│ 3.00│ 5.80│ 22.7448│
+│ 1.50│ 3.00│ 6.00│  3.5357│
+│ 1.50│ 3.10│ 5.00│ 10.0981│
+│ 1.50│ 3.10│ 5.20│ 39.6302│
+│ 1.50│ 3.10│ 5.40│ 11.5333│
+│ 1.50│ 3.10│ 5.60│ 21.4917│
+│ 1.50│ 3.10│ 5.80│ 14.4754│
+│ 1.50│ 3.10│ 6.00│ 47.0846│
+│ 1.50│ 3.20│ 5.00│ 10.8580│
+│ 1.50│ 3.20│ 5.20│ 12.1743│
+│ 1.50│ 3.20│ 5.40│  1.8092│
+│ 1.50│ 3.20│ 5.60│ 13.5814│
+│ 1.50│ 3.20│ 5.80│ 28.0169│
+│ 1.50│ 3.20│ 6.00│ 45.1983│
+│ 1.50│ 3.30│ 5.00│ 43.8465│
+│ 1.50│ 3.30│ 5.20│  3.9164│
+│ 1.50│ 3.30│ 5.40│ 46.4733│
+│ 1.50│ 3.30│ 5.60│ 29.2837│
+│ 1.50│ 3.30│ 5.80│  3.5349│
+│ 1.50│ 3.30│ 6.00│ 17.2168│
+│ 1.50│ 3.40│ 5.00│ 33.4166│
+│ 1.50│ 3.40│ 5.20│ 43.5024│
+│ 1.50│ 3.40│ 5.40│ 19.2566│
+│ 1.50│ 3.40│ 5.60│ 47.2281│
+│ 1.50│ 3.40│ 5.80│ 29.4162│
+│ 1.50│ 3.40│ 6.00│ 20.8497│
+│ 2.00│ 3.00│ 5.00│ 22.5090│
+│ 2.00│ 3.00│ 5.20│ 30.6511│
+│ 2.00│ 3.00│ 5.40│ 34.2625│
+│ 2.00│ 3.00│ 5.60│ 28.1043│
+│ 2.00│ 3.00│ 5.80│ 12.3202│
+│ 2.00│ 3.00│ 6.00│  8.3835│
+│ 2.00│ 3.10│ 5.00│ 37.1961│
+│ 2.00│ 3.10│ 5.20│ 18.1736│
+│ 2.00│ 3.10│ 5.40│ 22.6147│
+│ 2.00│ 3.10│ 5.60│ 33.0683│
+│ 2.00│ 3.10│ 5.80│ 50.8866│
+│ 2.00│ 3.10│ 6.00│  3.2040│
+│ 2.00│ 3.20│ 5.00│ 11.5084│
+│ 2.00│ 3.20│ 5.20│ 42.9843│
+│ 2.00│ 3.20│ 5.40│ 24.8887│
+│ 2.00│ 3.20│ 5.60│ 28.5140│
+│ 2.00│ 3.20│ 5.80│ 44.0491│
+│ 2.00│ 3.20│ 6.00│ 34.2389│
+│ 2.00│ 3.30│ 5.00│ 15.8091│
+│ 2.00│ 3.30│ 5.20│ 33.3015│
+│ 2.00│ 3.30│ 5.40│ 15.0709│
+│ 2.00│ 3.30│ 5.60│  7.4289│
+│ 2.00│ 3.30│ 5.80│  1.9033│
+│ 2.00│ 3.30│ 6.00│ 21.5529│
+│ 2.00│ 3.40│ 5.00│ 26.5276│
+│ 2.00│ 3.40│ 5.20│ 15.9182│
+│ 2.00│ 3.40│ 5.40│  5.3500│
+│ 2.00│ 3.40│ 5.60│ 17.1828│
+│ 2.00│ 3.40│ 5.80│ 33.2782│
+│ 2.00│ 3.40│ 6.00│ 36.9798│
+└─────┴─────┴─────┴────────┘</pre>
+		<p>Здесь значения функции взяты случайным образом. Зелёным цветом выделен пользовательский ввод.</p>
+		<script>
+			hljs.highlightAll();
+		</script>
+	</body>
+</html>
