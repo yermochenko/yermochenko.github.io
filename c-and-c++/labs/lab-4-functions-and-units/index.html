@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<title>C/C++[B]: Упражнение №2</title>
+		<script async src="/script/generator.js" type="module"></script>
+		<link rel="stylesheet" href="../style.css">
+		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.css">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+		<script src="/script/folding.js"></script>
+	</head>
+	<body>
+		<h2>Упражнение №4. Функции и модули</h2>
+		<h3>Задание 1</h3>
+		<p>Для программы по заданию 2 <a href="/c-and-c++/labs/lab-3-cyclic-algorithms/index.html">упражнения по циклическим алгоритмам</a> вычисление суммы ряда вынести в отдельную функцию. Функция должна принимать 2 аргумента: \(x\) и \(\varepsilon\). Возвращать функция должна вычисленную сумму ряда.</p>
+		<h3>Задание 2</h3>
+		<p>Для программы по заданию 3 <a href="/c-and-c++/labs/lab-3-cyclic-algorithms/index.html">упражнения по циклическим алгоритмам</a> вынести в отдельные функции:</p>
+		<ul>
+			<li>функцию \(f\left(x,y,z\right)\), таблица значений которой строится в программе: функцию с тремя параметрами \(x\), \(y\) и \(z\) и возвращающую результат вычисления функции;</li>
+			<li>функцию для ввода с клавиатуры диапазона и шага изменения аргумента, которая должна принимать следующие параметры: символьную переменную с именем аргумента (из основной программы как значение параметра могут передаваться символы <code class="code string">'x'</code>, <code class="code string">'y'</code> и <code class="code string">'z'</code>), и три вещественных параметра, передаваемых по ссылке, для записи в них вводимых пользователем границ диапазона и шага изменения аргумента, возвращать функция должна логическое значение <code class="code literal">true</code> если пользователь корректно ввёл значения (начало диапазона строго меньше конца диапазона, а шаг изменения строго меньше длины диапазона), или значение <code class="code literal">false</code> в ином случае;</li>
+			<li>функцию для ввода строки разделителя, которая должна принимать четыре параметра&nbsp;&mdash; ширины столбцов, или, в случае использования символов псевдографики, пять параметров, где пятый параметр&nbsp;&mdash; это один из символов <code class="code string">'T'</code> (Top), <code class="code string">'M'</code> (Middle), <code class="code string">'B'</code> (Bottom), показывающих, какой разделитель (верхний, средний или нижний) нужно вывести;</li>
+			<li>функцию построения таблицы значений с 9-ю параметрами: диапазонами значений и шагами изменений всех трёх аргументов.</li>
+		</ul>
+		<h3>Задание 3</h3>
+		<p>Для предыдущих заданий вынести описанные функции в отдельные модули: прототипы функций&nbsp;&mdash; в заголовочные файлы, а реализации&nbsp;&mdash; в файлы исходного кода. При этом функции, описанные в рамках выполнения задания 2, должны быть разбиты на три модуля:</p>
+		<ul>
+			<li>модуль с единственной функцией \(f\left(x,y,z\right)\);</li>
+			<li>модуль с функцией ввода диапазона и шага изменения аргумента;</li>
+			<li>модуль с функциями, формирующими таблицу значений&nbsp;&mdash; этот модуль должен использовать первый модуль, содержащий функцию \(f\left(x,y,z\right)\).</li>
+		</ul>
+		<p>Поскольку модули для задания 2 должны взаимодействовать между собой, необходимо обязательно предусмотреть защиту от повторного включения заголовочного файла.</p>
+		<p><em>Указания</em></p>
+		<p class="example">Пример #1</p>
+		<p>Пример описания и использования функции:</p>
+		<pre class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+
+double sum_series(double x, double epsilon)
+{
+    double a = 1;
+    int n = 0;
+    double sum = 0;
+    while (fabs(a) &gt;= epsilon)
+    {
+        sum += a;
+        n++;
+        a *= x / n;
+    }
+    return sum;
+}
+
+int main()
+{
+    const double EPSILON = 0.0001;
+    printf("Enter argument value: ");
+    double x;
+    scanf_s("%lf", &amp;x);
+    printf("Sum of series is:           %.4f\n", sum_series(x, EPSILON));
+    printf("Standard function value is: %.4f\n", exp(x));
+    return 0;
+}</code></pre>
+		<p class="example">Пример #2</p>
+		<p>Пример функции, использующей параметры, передаваемые по ссылке:</p>
+		<pre class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+
+bool input(double &amp;x0, double &amp;x1, double &amp;dx)
+{
+    printf("Enter start argument x0: ");
+    scanf_s("%lf", &amp;x0);
+    printf("Enter finish argument x1: ");
+    scanf_s("%lf", &amp;x1);
+    printf("Enter step of argument delta x: ");
+    scanf_s("%lf", &amp;dx);
+    return x0 &lt; x1 &amp;&amp; dx &lt; (x1 - x0);
+}
+
+int main()
+{
+    double x0, x1, dx;
+    if (input(x0, x1, dx))
+    {
+        printf("┌─────┬────────┐\n");
+        printf("│  x  │  f(x)  │\n");
+        printf("├─────┼────────┤\n");
+        for (double x = x0; x &lt;= x1; x += dx)
+        {
+            printf("│%5.2lf│%8.4lf│\n", x, exp(x));
+        }
+        printf("└─────┴────────┘\n");
+    }
+    else
+    {
+        printf("Arguments are incorrect\n");
+    }
+    return 0;
+}</code></pre>
+		<p>Функция приведена лишь как пример. В данной реализации есть существенный недостаток&nbsp;&mdash; функция сразу сохраняет введённые пользователем с клавиатуры значения в переменные, ссылки на которые переданы из вызывающей функции, а лишь потом выполняет проверку корректности введённых значений. Это приводит к тому, что после выхода из функции, когда она вернула значение <code class="code literal">false</code>, в переменных остаются некорректные значения. Логичнее было бы в функции вводить значения в локальные переменные функции, проверять их на корректность, и только в случае успешной проверки присваивать эти значения параметрам, передаваемым по ссылке.</p>
+		<script>
+			hljs.highlightAll();
+		</script>
+	</body>
+</html>

@@ -38,6 +38,10 @@ export default {
 			title: 'Упражнение №3. Циклические алгоритмы',
 			abbr: 'Упражнение №3',
 			url: '/c-and-c++/labs/lab-3-cyclic-algorithms/index.html'
+		}, {
+			title: 'Упражнение №4. Функции и модули',
+			abbr: 'Упражнение №4',
+			url: '/c-and-c++/labs/lab-4-functions-and-units/index.html'
 		}]
 	}]
 };
