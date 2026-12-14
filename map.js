@@ -42,6 +42,10 @@ export default {
 			title: 'Упражнение №4. Функции и модули',
 			abbr: 'Упражнение №4',
 			url: '/c-and-c++/labs/lab-4-functions-and-units/index.html'
+		}, {
+			title: 'Упражнение №5. Массивы',
+			abbr: 'Упражнение №5',
+			url: '/c-and-c++/labs/lab-5-arrays/index.html'
 		}]
 	}]
 };

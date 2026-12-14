@@ -20,6 +20,10 @@ table.centered td {
 	font-style: italic;
 }
 
+pre code, pre code .hljs-params {
+	color: #ABB2BF !important;
+}
+
 .code {
 	background: #282C34;
 	padding: 2px 8px;

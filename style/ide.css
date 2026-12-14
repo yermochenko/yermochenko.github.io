@@ -1,0 +1,87 @@
+.ide {
+	background-color: #282C34;
+}
+
+.ide td {
+	vertical-align: top;
+}
+
+.ide .explorer {
+	min-width: 200px;
+}
+
+.ide .editor {
+	min-width: 500px;
+	padding: 0;
+}
+
+.ide .editor pre {
+	display: none;
+	height: 500px;
+	overflow-y: scroll;
+	margin: 0;
+}
+
+.folder {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+.folder li {
+	padding-left: 32px;
+}
+
+.ide .item {
+	display: block;
+	height: 32px;
+	line-height: 32px;
+	padding: 0 4px;
+	color: #ABB2BF;
+	text-decoration: none;
+}
+
+.ide .current {
+	background-color: #333842;
+	border-radius: 4px;
+}
+
+.ide .item span {
+	display: inline-block;
+	min-width: 24px;
+	color: #ABB2BF;
+}
+
+.ide .icon-folder, .ide .icon-file {
+	background-repeat: no-repeat;
+	background-position-y: 8px;
+}
+
+.ide .icon-folder {
+	background-position-x: 28px;
+}
+
+.ide .icon-folder span {
+	margin-right: 20px;
+}
+
+.ide .icon-file {
+	padding-left: 24px;
+	background-position-x: 4px;
+}
+
+.ide .icon-project-cpp {
+	background-image: url('ide/cpp/type-project-cpp.png');
+}
+
+.ide .icon-cpp {
+	background-image: url('ide/cpp/type-file-cpp.png');
+}
+
+.ide .icon-h {
+	background-image: url('ide/cpp/type-file-h.png');
+}
+
+.ide .icon-filter {
+	background-image: url('ide/cpp/type-folder-filter.png');
+}

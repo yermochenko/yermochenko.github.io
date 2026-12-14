@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<title>C/C++[B]: Упражнение №2</title>
+		<script async src="/script/generator.js" type="module"></script>
+		<link rel="stylesheet" href="../style.css">
+		<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.css">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+		<script src="/script/ide.js"></script>
+		<link rel="stylesheet" href="/style/ide.css">
+	</head>
+	<body>
+		<h2>Упражнение №5. Массивы</h2>
+		<h3>Задание 1</h3>
+		<p>Написать программу для решения задачи обработки одномерного массива согласно варианту. Массив должен быть задан статически.</p>
+		<p><strong>Варианты</strong></p>
+		<ol>
+			<li>Сумму положительных элементов, расположенных между первым минимальным и последним максимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между последним минимальным и первым максимальным элементами.</li>
+			<li>Сумму положительных элементов, расположенных между последним минимальным и последним максимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между первым минимальным и последним максимальным элементами.</li>
+			<li>Сумму положительных элементов, расположенных между первым и последним максимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между первым и последним максимальным элементами.</li>
+			<li>Сумму положительных элементов, расположенных между первым минимальным и первым максимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между первым минимальным и первым максимальным элементами.</li>
+			<li>Сумму положительных элементов, расположенных между первым и последним минимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между последним минимальным и последним максимальным элементами.</li>
+			<li>Сумму положительных элементов, расположенных между последним минимальным и первым максимальным элементами.</li>
+			<li>Произведение ненулевых элементов, расположенных между первым и последним минимальным элементами.</li>
+		</ol>
+		<p>В особых случаях, например, если между указанными элементами нет других элементов массива, выдавать соответствующее сообщение.</p>
+		<h3>Задание 2</h3>
+		<p>Написать программу для решения задачи обработки одномерного массива согласно варианту. Массив должен быть задан динамически. Функции обработки массива должны быть вынесены в отдельные модули.</p>
+		<p>Общее описание задания: дано два массива одинаковой длины. Удалить из 1-го массива все элементы, удовлетворяющие некоторому условию (см. вариант, пункт \(a\)) и вставить их во 2-ой массив так, чтобы индексы вставленных элементов были такими же что и в исходном массиве. Затем 1-ый массив упорядочить с использованием определённого алгоритма сортировки (см. вариант, пункт \(b\)). Затем определить методом бинарного поиска, содержится ли в 1-ом массиве элемент, определяемый на основе значений элементов 2-го массива (см. вариант, пункт \(c\))</p>
+		<p><strong>Варианты</strong></p>
+		<ol>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом выбора</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом выбора</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом обмена</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом вставки</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом обмена</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом выбора</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом вставки</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом вставки</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом обмена</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее арифметическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом выбора</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом вставки</li>
+					<li>условие: значение функции Гаусса от элемента массива не менее 0,25</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>сортировка: методом обмена</li>
+					<li>условие: значение модуля разности функции Гомперца от элемента массива и единицы не более 0,5</li>
+					<li>среднее квадратическое</li>
+				</ol>
+			</li>
+		</ol>
+		<p><em>Примечания</em>:</p>
+		<p>Условие на значение функции Гаусса не менее 0,25:</p>
+		<p>\[\varphi\left(x\right)=\cfrac{1}{\sqrt{2\pi}}e^{-\cfrac{x^2}{2}}\geqslant\cfrac{1}{4}\]</p>
+		<p>Условие на значение модуля разности функции Гомперца и единицы не более 0,5:</p>
+		<p>\[g(x)=\left|2\cdot e^{-e^{-x}}-1\right|\leqslant\cfrac{1}{2}\]</p>
+		<h3>Задание 3</h3>
+		<p>Написать программу для решения задачи обработки двумерного массива согласно варианту. Массив должен быть задан динамически. Функции обработки массива должны быть вынесены в отдельные модули.</p>
+		<p>Общее описание задания: дан прямоугольный массив размером \(N\times M\), содержащий различные (не равные между собой) элементы. Сформировать из него квадратный массив удалив необходимое количество строк или столбцов по следующему правилу: в массиве ищется элемент по правилу, определённому в пункте \(a\) варианта и удаляется строка или столбец, содержащий этот элемент, с оставшимся массивом операция повторяется, пока не останется квадратный массив. Затем в полученном квадратном массиве вычисляется сумма элементов по правилу, определённому в пункте \(b\) варианта.</p>
+		<p><strong>Варианты</strong></p>
+		<ol>
+			<li>
+				<ol type="a">
+					<li>минимальный элемент</li>
+					<li>выше главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>ближайший к среднему арифметическому элемент</li>
+					<li>ниже главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>максимальный элемент</li>
+					<li>ниже главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>ближайший к среднему арифметическому элемент</li>
+					<li>выше главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>минимальный элемент</li>
+					<li>ниже главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>максимальный элемент</li>
+					<li>выше главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>ближайший к среднему арифметическому элемент</li>
+					<li>ниже главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>минимальный элемент</li>
+					<li>выше главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>ближайший к среднему арифметическому элемент</li>
+					<li>выше главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>максимальный элемент</li>
+					<li>ниже главной и ниже побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>минимальный элемент</li>
+					<li>ниже главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+			<li>
+				<ol type="a">
+					<li>максимальный элемент</li>
+					<li>выше главной и выше побочной диагонали</li>
+				</ol>
+			</li>
+		</ol>
+		<p><em>Указания</em></p>
+		<p class="example">Пример #1</p>
+		<p>Пример использования статических массивов. Программа вводит одномерный массив и подсчитывает сумму его положительных элементов:</p>
+		<pre class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+
+int main()
+{
+    const unsigned MAX_SIZE = 100;
+    double array[MAX_SIZE];
+    printf("Enter a size of array: ");
+    unsigned n;
+    scanf_s("%d", &amp;n);
+    if (n &gt; 0 &amp;&amp; n &lt;= MAX_SIZE)
+    {
+        printf("Enter array elements:\n");
+        for (unsigned i = 0; i &lt; n; i++)
+        {
+            scanf_s("%lf", &amp;array[i]);
+        }
+        double sum = 0;
+        for (unsigned i = 0; i &lt; n; i++)
+        {
+            if (array[i] &gt; 0)
+            {
+                sum += array[i];
+            }
+        }
+        printf("Sum of positive array elements is %.2lf\n", sum);
+    }
+    else
+    {
+        printf("Incorrect array size\n");
+    }
+    return 0;
+}</code></pre>
+		<p class="example">Пример #2</p>
+		<p>Пример использования динамических массивов. Программа вводит одномерный массив и &laquo;переворачивает&raquo; его (переписывает элементы в обратном порядке):</p>
+		<table class="bordered ide">
+			<tr>
+				<td class="explorer">
+					<a class="item icon-folder icon-project-cpp" href="#ex-1-example">example</a>
+					<ul id="ex-1-example" class="folder show">
+						<li>
+							<a class="item icon-folder icon-filter" href="#ex-1-header-files">Header Files</a>
+							<ul id="ex-1-header-files" class="folder show">
+								<li><a class="item file icon-file icon-h" href="#ex-1-arrayio.h">arrayio.h</a></li>
+							</ul>
+						</li>
+						<li>
+							<a class="item icon-folder icon-filter" href="#ex-1-source-files">Source Files</a>
+							<ul id="ex-1-source-files" class="folder show">
+								<li><a class="item file icon-file icon-cpp" href="#ex-1-arrayio.cpp">arrayio.cpp</a></li>
+								<li><a class="item file icon-file icon-cpp current" href="#ex-1-main.cpp">main.cpp</a></li>
+							</ul>
+						</li>
+					</ul>
+				</td>
+				<td class="editor">
+					<pre id="ex-1-arrayio.h" class="narrow"><code class="language-cpp" data-line-numbers="">#pragma once
+
+bool input(double* &amp;array, unsigned &amp;size);
+
+void output(double* array, unsigned size);</code></pre>
+					<pre id="ex-1-arrayio.cpp" class="narrow"><code class="language-cpp" data-line-numbers="">#include "arrayio.h"
+#include &lt;cstdio&gt;
+
+bool input(double* &amp;array, unsigned &amp;size)
+{
+    printf("Enter a size of array: ");
+    scanf_s("%d", &amp;size);
+    if (size &gt; 0)
+    {
+        array = new double[size];
+        printf("Enter array elements:\n");
+        for (unsigned i = 0; i &lt; size; i++)
+        {
+            scanf_s("%lf", &amp;array[i]);
+        }
+        return true;
+    }
+    else
+    {
+        printf("Incorrect array size\n");
+        return false;
+    }
+}
+
+void output(double* array, unsigned size)
+{
+    for (unsigned i = 0; i &lt; size; i++)
+    {
+        printf(" %.2lf", array[i]);
+    }
+    printf("\n");
+}</code></pre>
+					<pre id="ex-1-main.cpp" class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include "arrayio.h"
+
+int main()
+{
+    double* array;
+    unsigned n;
+    if (input(array, n))
+    {
+        double tmp;
+        for (unsigned i = 0; i &lt; n / 2; i++)
+        {
+            tmp = array[i];
+            array[i] = array[n - i - 1];
+            array[n - i - 1] = tmp;
+        }
+        printf("Reversed array:");
+        output(array, n);
+        delete[] array;
+    }
+    return 0;
+}</code></pre>
+				</td>
+			</tr>
+		</table>
+		<p class="example">Пример #3</p>
+		<p>Пример использования динамических двумерных массивов. Программа вводит двумерный массив, определяет среди элементов главной диагонали минимальный и максимальный элемент, а затем заменяет во всей матрице элементы, равные минимальному элементу, на максимальный элемент:</p>
+		<table class="bordered ide">
+			<tr>
+				<td class="explorer">
+					<a class="item icon-folder icon-project-cpp" href="#ex-2-example">example</a>
+					<ul id="ex-2-example" class="folder show">
+						<li>
+							<a class="item icon-folder icon-filter" href="#ex-2-header-files">Header Files</a>
+							<ul id="ex-2-header-files" class="folder show">
+								<li><a class="item file icon-file icon-h" href="#ex-2-arrayio.h">arrayio.h</a></li>
+								<li><a class="item file icon-file icon-h" href="#ex-2-arrayprocess.h">arrayprocess.h</a></li>
+							</ul>
+						</li>
+						<li>
+							<a class="item icon-folder icon-filter" href="#ex-2-source-files">Source Files</a>
+							<ul id="ex-2-source-files" class="folder show">
+								<li><a class="item file icon-file icon-cpp" href="#ex-2-arrayio.cpp">arrayio.cpp</a></li>
+								<li><a class="item file icon-file icon-cpp" href="#ex-2-arrayprocess.cpp">arrayprocess.cpp</a></li>
+								<li><a class="item file icon-file icon-cpp current" href="#ex-2-main.cpp">main.cpp</a></li>
+							</ul>
+						</li>
+					</ul>
+				</td>
+				<td class="editor">
+					<pre id="ex-2-arrayio.h" class="narrow"><code class="language-cpp" data-line-numbers="">#pragma once
+
+bool input(double** &amp;array, unsigned &amp;vSize, unsigned &amp;hSize);
+
+void output(double** array, unsigned vSize, unsigned hSize);</code></pre>
+					<pre id="ex-2-arrayprocess.h" class="narrow"><code class="language-cpp" data-line-numbers="">#pragma once
+
+double min(double** array, unsigned vSize, unsigned hSize);
+
+double max(double** array, unsigned vSize, unsigned hSize);
+
+void replace(double** array, unsigned vSize, unsigned hSize, double oldValue,
+                                                             double newValue);</code></pre>
+					<pre id="ex-2-arrayio.cpp" class="narrow"><code class="language-cpp" data-line-numbers="">#include "arrayio.h"
+#include &lt;cstdio&gt;
+
+bool input(double**&amp; array, unsigned&amp; vSize, unsigned&amp; hSize)
+{
+    printf("Enter a size of array: ");
+    scanf_s("%d", &amp;vSize);
+    scanf_s("%d", &amp;hSize);
+    if (vSize &gt; 0 &amp;&amp; hSize &gt; 0)
+    {
+        printf("Enter array elements:\n");
+        array = new double*[vSize];
+        for (unsigned i = 0; i &lt; vSize; i++)
+        {
+            array[i] = new double[hSize];
+            for (unsigned j = 0; j &lt; hSize; j++)
+            {
+                scanf_s("%lf", &amp;array[i][j]);
+            }
+        }
+        return true;
+    }
+    else
+    {
+        printf("Incorrect array size\n");
+        return false;
+    }
+}
+
+void output(double** array, unsigned vSize, unsigned hSize)
+{
+    for (unsigned i = 0; i &lt; vSize; i++)
+    {
+        for (unsigned j = 0; j &lt; hSize; j++)
+        {
+            printf("%.2lf ", array[i][j]);
+        }
+        printf("\n");
+    }
+}</code></pre>
+					<pre id="ex-2-arrayprocess.cpp" class="narrow"><code class="language-cpp" data-line-numbers="">#include "arrayprocess.h"
+
+double min(double** array, unsigned vSize, unsigned hSize)
+{
+    unsigned size = vSize &lt; hSize ? vSize : hSize;
+    double result = array[0][0];
+    for (unsigned i = 1; i &lt; size; i++)
+    {
+        if (array[i][i] &lt; result)
+        {
+            result = array[i][i];
+        }
+    }
+    return result;
+}
+
+double max(double** array, unsigned vSize, unsigned hSize)
+{
+    unsigned size = vSize &lt; hSize ? vSize : hSize;
+    double result = array[0][0];
+    for (unsigned i = 1; i &lt; size; i++)
+    {
+        if (array[i][i] &gt; result)
+        {
+            result = array[i][i];
+        }
+    }
+    return result;
+}
+
+void replace(double** array, unsigned vSize, unsigned hSize, double oldValue,
+                                                             double newValue)
+{
+    for (unsigned i = 0; i &lt; vSize; i++)
+    {
+        for (unsigned j = 0; j &lt; hSize; j++)
+        {
+            if (array[i][j] == oldValue)
+            {
+                array[i][j] = newValue;
+            }
+        }
+    }
+}</code></pre>
+					<pre id="ex-2-main.cpp" class="narrow"><code class="language-cpp" data-line-numbers="">#include &lt;cstdio&gt;
+#include "arrayio.h"
+#include "arrayprocess.h"
+
+int main()
+{
+    double** array;
+    unsigned m, n;
+    if (input(array, m, n))
+    {
+        double minElement = min(array, m, n);
+        double maxElement = max(array, m, n);
+        replace(array, m, n, minElement, maxElement);
+        printf("Result array:\n");
+        output(array, m, n);
+        for (unsigned i = 0; i &lt; m; i++)
+        {
+            delete[] array[i];
+        }
+        delete[] array;
+    }
+    return 0;
+}</code></pre>
+				</td>
+			</tr>
+		</table>
+		<script>
+			hljs.highlightAll();
+		</script>
+	</body>
+</html>
