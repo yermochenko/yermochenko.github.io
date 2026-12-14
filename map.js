@@ -46,6 +46,10 @@ export default {
 			title: 'Упражнение №5. Массивы',
 			abbr: 'Упражнение №5',
 			url: '/c-and-c++/labs/lab-5-arrays/index.html'
+		}, {
+			title: 'Упражнение №6. Строки и указатели',
+			abbr: 'Упражнение №6',
+			url: '/c-and-c++/labs/lab-6-strings-and-pointers/index.html'
 		}]
 	}]
 };
